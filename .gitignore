@@ -6,6 +6,8 @@ build/
 sdkconfig.old
 # Downloaded components are re-fetched from dependencies.lock (which IS committed).
 managed_components/
+# Settings are declared by the workspace. Anything else is personal
+core/.vscode/settings.json
 
 # --- Docker dev container (not used; see README) ---
 .devcontainer/
