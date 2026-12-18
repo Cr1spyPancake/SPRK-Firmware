@@ -1,0 +1,52 @@
+{
+  // Open this file to work on CORE (ESP32-S3).
+  // Limbs is visible and editable here too, but its Pico build tools only run
+  // in sprk_fw-limbs.code-workspace.
+  "folders": [
+    // Core FIRST: ESP-IDF starts on the first folder in the list.
+    { "name": "Core (ESP32-S3)", "path": "core" },
+    { "name": "Limbs (RP2350)", "path": "limbs" },
+    { "name": "sprk_fw (repo root)", "path": "." }
+  ],
+
+  "settings": {
+    // core/ and limbs/ have their own entries above, so hide their duplicates
+    // under the repo-root entry. (The pattern only matches top-level folders.)
+    "files.exclude": {
+      "core": true,
+      "limbs": true
+    },
+    // Keep build output out of search results and the file watcher.
+    "search.exclude": {
+      "**/build": true,
+      "**/managed_components": true
+    },
+    "files.watcherExclude": {
+      "**/build/**": true
+    },
+
+    // ESP-IDF (Core). These live here, not in core/.vscode/settings.json,
+    // because the extension writes each person's install path into that file.
+    "C_Cpp.intelliSenseEngine": "default",
+    "idf.extensionActivationMode": "always",
+    "idf.openOcdConfigs": ["board/esp32s3-builtin.cfg"],
+    "idf.flashType": "UART",
+    "idf.port": "detect",
+    "idf.customExtraVars": { "IDF_TARGET": "esp32s3" },
+    "cmake.configureOnOpen": false,
+    "cmake.configureOnEdit": false,
+    "cmake.automaticReconfigure": false,
+    "cmake.autoSelectActiveFolder": false
+  },
+
+  "extensions": {
+    "recommendations": [
+      "espressif.esp-idf-extension",
+      "ms-vscode.cpptools",
+      "raspberry-pi.raspberry-pi-pico"
+    ],
+    "unwantedRecommendations": [
+      "ms-vscode.cmake-tools"
+    ]
+  }
+}

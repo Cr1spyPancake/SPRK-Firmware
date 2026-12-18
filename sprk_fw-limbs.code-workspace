@@ -1,9 +1,10 @@
 {
-  // Open this file (File > Open Workspace from File...) instead of the folder.
+  // Open this file to work on LIMBS (RP2350).
+  // Core is visible and editable here too, but ESP-IDF is switched off in this
+  // window so it can't write settings into limbs/. Build/flash Core from
+  // sprk_fw-core.code-workspace.
   "folders": [
-    // Keep Limbs FIRST. The Raspberry Pi Pico extension only looks at the
-    // first folder in a workspace. ESP-IDF works with any folder: pick it with
-    // "ESP-IDF: Pick a Workspace Folder" (or the folder icon in the status bar).
+    // Limbs FIRST: the Raspberry Pi Pico extension only looks at the first folder.
     { "name": "Limbs (RP2350)", "path": "limbs" },
     { "name": "Core (ESP32-S3)", "path": "core" },
     { "name": "sprk_fw (repo root)", "path": "." }
@@ -23,7 +24,11 @@
     },
     "files.watcherExclude": {
       "**/build/**": true
-    }
+    },
+
+    // Keep ESP-IDF off in this window. A workspace-level "never" overrides
+    // any folder setting.
+    "idf.extensionActivationMode": "never"
   },
 
   "extensions": {
@@ -32,8 +37,6 @@
       "ms-vscode.cpptools",
       "raspberry-pi.raspberry-pi-pico"
     ],
-    // Not needed by either toolchain, and it tries to configure the ESP-IDF
-    // project on its own.
     "unwantedRecommendations": [
       "ms-vscode.cmake-tools"
     ]
