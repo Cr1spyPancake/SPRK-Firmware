@@ -1,0 +1,18 @@
+# --- Build output (both firmwares) ---
+build/
+
+# --- ESP-IDF (core/) ---
+# sdkconfig and sdkconfig.defaults ARE committed; only the backup is ignored.
+sdkconfig.old
+# Downloaded components are re-fetched from dependencies.lock (which IS committed).
+managed_components/
+
+# --- Docker dev container (not used; see README) ---
+.devcontainer/
+
+# --- Editor / OS clutter ---
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.history/

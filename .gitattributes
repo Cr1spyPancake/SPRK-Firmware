@@ -1,0 +1,13 @@
+# Normalise line endings so Windows, macOS and Linux users don't fight over them.
+* text=auto
+*.sh text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Never touch binaries.
+*.bin binary
+*.elf binary
+*.uf2 binary
+*.png binary
+*.jpg binary
+*.pdf binary

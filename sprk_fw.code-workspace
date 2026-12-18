@@ -1,0 +1,41 @@
+{
+  // Open this file (File > Open Workspace from File...) instead of the folder.
+  "folders": [
+    // Keep Limbs FIRST. The Raspberry Pi Pico extension only looks at the
+    // first folder in a workspace. ESP-IDF works with any folder: pick it with
+    // "ESP-IDF: Pick a Workspace Folder" (or the folder icon in the status bar).
+    { "name": "Limbs (RP2350)", "path": "limbs" },
+    { "name": "Core (ESP32-S3)", "path": "core" },
+    { "name": "sprk_fw (repo root)", "path": "." }
+  ],
+
+  "settings": {
+    // core/ and limbs/ have their own entries above, so hide their duplicates
+    // under the repo-root entry. (The pattern only matches top-level folders.)
+    "files.exclude": {
+      "core": true,
+      "limbs": true
+    },
+    // Keep build output out of search results and the file watcher.
+    "search.exclude": {
+      "**/build": true,
+      "**/managed_components": true
+    },
+    "files.watcherExclude": {
+      "**/build/**": true
+    }
+  },
+
+  "extensions": {
+    "recommendations": [
+      "espressif.esp-idf-extension",
+      "ms-vscode.cpptools",
+      "raspberry-pi.raspberry-pi-pico"
+    ],
+    // Not needed by either toolchain, and it tries to configure the ESP-IDF
+    // project on its own.
+    "unwantedRecommendations": [
+      "ms-vscode.cmake-tools"
+    ]
+  }
+}
