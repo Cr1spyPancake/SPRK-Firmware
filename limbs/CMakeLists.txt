@@ -60,3 +60,7 @@ target_link_libraries(limbs
 
 pico_add_extra_outputs(limbs)
 
+
+# Shared Core <-> Limbs definitions (shared/include/sprk/...)
+add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/../shared ${CMAKE_BINARY_DIR}/shared)
+target_link_libraries(limbs sprk_shared)
